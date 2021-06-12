@@ -7,10 +7,10 @@
 ##  스레드의 6상태 : 스레드의 다양한 상태
 * 1) Thread A=new Thread();로 생성됨
 * 2) Runable(); (대기상태)
-* 3)waiting 
+* 3) waiting 
 * 4) timed waiting 
 * 5) block 
-* 6)Terminated
+* 6) Terminated
 
 
 
