@@ -53,7 +53,7 @@
 ## 5) block()의 부가설명: 
 * I/O(스레드로 input,output하기)추가공부요망
 
-## 3-4) terminated의 부가설명: 
+## 6) terminated의 부가설명: 
 * 스레드 종료에 stop()메서드는 deprecated(비추천) 됨: 이유) 자원종료에 안전하지 못해서
 * interrupt의 사용: try-catch 발생시켜서 스레드 종료 시키는게 안전함
 * 특징: 스레드가 일시정지 상태에 있을때 Interrupt Exception예외 발생시켜서 안전하게 run()메소드를 정상종료시킴
