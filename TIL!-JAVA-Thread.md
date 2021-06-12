@@ -7,10 +7,10 @@
 ##  스레드의 6상태 : 스레드의 다양한 상태
 * 1) Thread A=new Thread();로 생성됨
 * 2) Runable(); (대기상태)
-* 3-1) waiting 
-* 3-2)timed waiting 
-* 3-3)block 
-* 3-4)Terminated
+> waiting 
+> timed waiting 
+> block 
+> Terminated
 
 
 
@@ -20,7 +20,7 @@
 # 멀티스레드란?: 다수의 스레드를 사용 하는것
 * 특징: 공유자원 사용 유의
 * Thread safe : 지역변수 {} 안에 선언되서 다른 스레드에 공유안되므로 Thread safe
-* 지역객체 : new=> heap메모리에 저장되므로 공유자원임. 
+>  지역객체 : new=> heap메모리에 저장되므로 공유자원임. 
 * 자기가 생성된 메소드안에만 있으면 Thread safe
 
 ## 스레드 컨트롤 이스케이프룰? 한 자원의 생성과 사용, 소멸이 동일한 스레드에서 이루어지고 이 스레드에서 절대 벗어나지않기 
