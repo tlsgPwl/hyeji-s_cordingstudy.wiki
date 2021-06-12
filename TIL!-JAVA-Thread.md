@@ -38,12 +38,12 @@
 
 
 
-### syncronized(동기화)
-* 사용법 : 공유자원 쓰는 메소드 앞에 syncronized 작성해서 지정해줌
-* 특징: 공유자원 safe하지 못해서 갱신이 바로바로 안되는데 syncronized 걸어주면 동기화 할 수있게 순서 부여해주므로 바로바로 업뎃됨
+### synchronized(동기화)
+* 사용법 : 공유자원 쓰는 모든 메소드 앞에 synchronized 작성해서 지정해줌. 우선순위 높은 메소드가 종료되거나,wait()되기 전까지 moniteringLock(공유객체단독사용권)을 가짐
+* 특징: 공유자원 safe하지 못해서 갱신이 바로바로 안되는데 synchronized 걸어주면 동기화 할 수있게 순서 부여해주므로 바로바로 업뎃됨, synchronized가 붙지않은 메서드는 그냥 사용되어진다. 블록단위로도 선언가능(필요한데서만 모니터링락보유로 공유객체독점사용권 회전율높임)
 ## 3) wait()의 부가설명: 
-* 싱크로나이즈블록에서 실행되어짐 syncronized로 다른 블록 실행 될 때 잠자는 중
-* notify(),notifyAll(): wait() 기상시키게 가능, notify()는 한개, notifyAll()은 동시에 모두 깨움. 
+* 싱크로나이즈블록에서 실행되어짐. synchonized로 다른 블록 실행 될 때 잠자는 중
+* notify(),notifyAll(): 다른 블록에서 A의 notify메소드를 불러서 wait() 기상시키게 가능, notify()는 한개, notifyAll()은 동시에 모두 깨움. 
 * 특징:notify()는 제어가 어려워서 notifyAll()로 모두 기상 한 뒤 다시 락 우선순위 결정 후 에야 wait()에 값반환해서 깨워짐
 
 
@@ -54,7 +54,10 @@
 * I/O(스레드로 input,output하기)추가공부요망
 
 ## 6) terminated의 부가설명: 
-* 스레드 종료에 stop()메서드는 deprecated(비추천) 됨: 이유) 자원종료에 안전하지 못해서
+* 스레드 종료에 stop()메서드는 deprecated(비추천) 됨: ((이유) 자원종료에 안전하지 못해서 하지만 boolean타입의 stop플래그로 while문 빠지게 가능하다.)
 * interrupt의 사용: try-catch 발생시켜서 스레드 종료 시키는게 안전함
 * 특징: 스레드가 일시정지 상태에 있을때 Interrupt Exception예외 발생시켜서 안전하게 run()메소드를 정상종료시킴
 * 일시종료되야지 시행=> 시행되도 일시정지상태를 기다렸다가 시행 (일시정지안되면 평생 기다림)=>boolean A=Thread.interrupted()메소드를 통해 호출여부 알려주는것도 방법
+
+
+++ I/O 스레드, return 값 받는 방법, 
