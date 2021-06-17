@@ -8,10 +8,10 @@
 
 ***
 
-DAO 예제
+## DAO 예제
 (데이터 INSERT)
 
-뷰 계층에서 FriendDao friendDao=new FriendDao()로 객체를 생성하고, friendDao.insert();로 불러서 쓴다.
+* 뷰 계층에서 FriendDao friendDao=new FriendDao()로 객체를 생성하고, friendDao.insert();로 불러서 쓴다.
 public class FriendDao {
 
 	private Connection conn=null;
@@ -69,7 +69,7 @@ public class FriendDao {
 
 ***
 
-DTO 예제
+## DTO 예제
 public class FriendDto {
 	private int bunho;
 	private String name;
