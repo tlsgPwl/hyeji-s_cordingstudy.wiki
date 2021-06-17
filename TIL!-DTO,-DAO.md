@@ -62,7 +62,7 @@ public class FriendDao {
 
 
 
-# DTO(Data Transfer Object)
+# DTO(Data Transfer Object) / VO라고도 함
 * 뷰, CRUD메소드, 컨트롤러 계층 등 간의 데이터 교환을 위한 순수한 데이터 객체이다.
 * 순수한 데이터 객체란? 그 데이터의 속성과, 그 속성을 가진 객체를 넣고 빼는 getter,setter메소드를 의미한다 추가로 toString(), equal()이 있을 수있다.
 
