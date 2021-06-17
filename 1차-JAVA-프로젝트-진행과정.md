@@ -9,3 +9,29 @@
 1주차 : 주제+기능 생각하기
 
 디자인패턴 , ERD(난이도상) 어려움
+
+
+
+
+tostring
+equals
+member
+PrintStream
+getProperty(DATE CLASS)
+Class<?> cls=Class.forName("api03.Class.Car");
+Stringclass
+StringbufferClass
+WrappreClass
+MathClass
+DateClass
+Decimal Class
+CollectionClass - arrayList
+	       - Vector
+	        - hashMap Class
+	        -hashSet Class
+IO Class BufferedInputStream
+Thread
+
+
+----------------------------------
+시험 본 후 DTO DAO 형식 외우기
