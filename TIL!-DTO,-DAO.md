@@ -58,6 +58,8 @@ public class FriendDto {
 
 
 
+***
+
 
 # DTO(Data Transfer Object)
 * 뷰, CRUD메소드, 컨트롤러 계층 등 간의 데이터 교환을 위한 순수한 데이터 객체이다.
