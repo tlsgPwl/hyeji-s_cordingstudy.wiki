@@ -18,7 +18,7 @@
 
 
 
-#String Class
+# String Class
 * String Class는 프리미티브타입처럼 활용되지만 엄연히 참조형 클래스객체이며, 메소드가 있다. 
 ###.length()
 * 문자열 길이를 반환함. INT로 반환한다.
