@@ -68,9 +68,9 @@
 * 즉 System.out.print()을 통해 써왔던 것을 PrintStream에 객체를 생성하고 콘솔창에 띄워주는 명령인 System.out으로 받으면 println메서드를 사용 가능하다 
 * 이것은 그냥 System.out.println()과 동일하다.
 
-WrappreClass 
-MathClass 
-DateClass 
-Decimal Class 
-Class IO 
-Class Buffered
+# WrappreClass 
+# MathClass 
+# DateClass 
+# Decimal Class 
+# Class IO 
+# Class Buffered
