@@ -44,26 +44,28 @@
 
 * 포함과 상속을 두개다 써보는 메서드 
 
-`class Mom{`
-	`String living = "청담동";`
-	`int age = 51;`
-	`String firstname="육";`
-	`String job="하나투어지부장";`
-`}`
 
-`class Jasik extends Mom{`
-	`int age =26;`
-	`String firstname="조";`
-	`String job="가수";`
-`}`
-`public class sangsok {`
+class Mom{
+	String living = "청담동";
+	int age = 51;
+	String firstname="육";
+	String job="하나투어지부장";
+}
 
-	`public static void main(String[] args) {`
-		`Jasik jasik = new Jasik();`
-		`System.out.println("이 사람은 "+jasik.firstname+"군입니다 직업은"+jasik.job+"입니다.거주지는 "+jasik.living+"입니다.나이는 "+jasik.age+"입니다.");`
-	`}`
+class Jasik extends Mom{
+	int age =26;
+	String firstname="조";
+	String job="가수";
+}
+public class sangsok {
 
-`}`
+	public static void main(String[] args) {
+		Jasik jasik = new Jasik();
+		System.out.println("이 사람은 "+jasik.firstname+"군입니다 직업은"+jasik.job+"입니다.거주지는 "+jasik.living+"입니다.나이는 "+jasik.age+"입니다.");
+	}
+
+}
+
 
 ### 결과:
 *  **이 사람은 조군입니다 직업은가수입니다.거주지는 청담동입니다.나이는 26입니다.**
