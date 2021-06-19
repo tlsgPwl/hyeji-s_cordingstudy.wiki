@@ -20,13 +20,13 @@
 
 # String Class
 * String Class는 프리미티브타입처럼 활용되지만 엄연히 참조형 클래스객체이며, 메소드가 있다. 
-###.length()
+### .length()
 * 문자열 길이를 반환함. INT로 반환한다.
-###.isEmpty()
+### .isEmpty()
 * 해당변수가 비어있는지 아닌지 확인해준다. Boolean으로 반환한다. (String a="";는 빈 스트링이 생기는데 여기에 isEmpty()를 쓰면 true가 나올것이다.
-###.indexOf()
+### .indexOf()
 * 해당문자가 시작되는 위치의 인덱스를 알려준다. INT로 알려주고 없으면 -1을 리턴해준다. 
-###.toUpperCase(), .toLowerCase() 
+### .toUpperCase(), .toLowerCase() 
 * 해당문자열을 전부 대문자로, 소문자로 교체해준다.
 ### .equalsIgnoreCase()
 * 대소문자를 구분하지 않고 해주는 .equals()
@@ -46,11 +46,11 @@
 ### parseInt()
 * 문자열을 INT형으로 변환해준다. byte 등등 많은데, 특징은 문자열이 모두 순수하게 숫자, char, byte로 구성되어있어야한다는 점이다. 숫자형변환에 문자가끼어져있으면 안된다.  
 
-#StringBuffer(Java.lang package제공)
+# StringBuffer(Java.lang package제공)
 * StringBuffer은 불변인 String과 달리 가변입니다. 
 *  그 안의 인스턴스의 값을 변경,추가 할 수 있다. 
 * 이유 : buffer라는 여유 공간을 독립적으로 가지고 있어서.
-###append()메소드
+### append()메소드
 *  인수로 전달된 값을 뒤에 붙혀서 반환해준다. 글자에 추가가 가능한 것이다. 
 ### capacity()메소드
 * 버퍼크기 반환함.
