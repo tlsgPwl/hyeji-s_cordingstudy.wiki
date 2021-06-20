@@ -15,9 +15,9 @@ Connection, Statement, PreparedStatement, ResultSet
 
 # JDBC의 실행순서
 * PreparedStatement를 사용시 다음과 같다.
-* ** 드라이버로딩 - 커넥션 -쿼리문 작성 - PreparedStatement - run **
+* **드라이버로딩 - 커넥션 -쿼리문 작성 - PreparedStatement - run**
 * Statment를 사용시에는 다음과 같다
-* ** 드라이버로딩 - 커넥션 -Statement - 쿼리문 작성 - run **
+* **드라이버로딩 - 커넥션 -Statement - 쿼리문 작성 - run**
 * pstmt의 경우에는 쿼리문 작성이 앞서지고, sm의 경우에는 statement를 불러오는 것이 앞서지는데 그 이유는 pstmt의 경우에는 SQL문에 대입할 변수값을 ?를 통해서 (?의 순서를 통해 정해진 인덱스순서를 사용해서) 쉽게 지정할 수 있어진다. 
 * 그러므로 앞으로는 계속 pstmt를 사용할 것이다. 
 
