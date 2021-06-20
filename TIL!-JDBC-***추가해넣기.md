@@ -56,6 +56,8 @@ Connection, Statement, PreparedStatement, ResultSet
 * 요약 :Connection을 가져와서 Connection 객체를 생성하고, 아까 1번에서 만든 만든 class.forName으로 생성된 드라이버 매니저의 getConnection을 불러와서 Connection객체에 담고 getConnection의 반환값으로 주는것이 연동인 것이다.
 * 비유: Connection이라는 빨대를 가져와서, 내 단골집인 DriverManager카페에 있는 getConnection 음료를 먹으면 우리가 빨때를 쪽 빨아서 아 이건 무슨 무슨 맛이구나(sql,id,pw를 구별) 하고 아 무슨 음료네! 하고 알아보는 것이 연동이라는 것이다.
 
+> 참고: Connection에 기본적으로 오토커밋이 활성화되어있으니 롤백을 원하는 작업은 미리미리 오토커밋을 해제 해주는 것이 좋다. 
+
 ## 쿼리문 작성
 
 ## preparedStatement
