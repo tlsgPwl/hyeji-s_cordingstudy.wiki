@@ -40,7 +40,7 @@ Connection, Statement, PreparedStatement, ResultSet
 * 요약: (try-catch문 안에 4개)1. url(포트번호와아이피정보) 2. id 3.pw 4.자바와 db를 연동하는 메소드. 
 코드(ConnectionProvider.java){
 
-	private static Connection conn=null;
+		private static Connection conn=null;
 	public static Connection getConnection() {
 	
 	try {
@@ -57,8 +57,8 @@ Connection, Statement, PreparedStatement, ResultSet
 }
 
 
-4.연동의 conn=DriverManager.getConnection(url,id,pw);부분 추가설명 
-1. 커넥션은 뭔가? 2.1번의 커넥션을 리턴받는 메소드인 getConnection은 뭔가?
+4.연동부분( conn=DriverManager.getConnection(url,id,pw);) 추가설명 
+두가지 의문: 1. 커넥션은 뭔가? 2.1번의 커넥션을 리턴받는 메소드인 getConnection은 뭔가?
 
 ## 쿼리문 작성
 
