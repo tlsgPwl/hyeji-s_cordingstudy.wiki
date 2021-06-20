@@ -1,4 +1,4 @@
-# 쿼리문작성
+# 쿼리문작성(DAO)
 * 쿼리문 작성은 DAO에서 이루어진다.
 * DAO에 필요한 Connection객체를 생성해준다.(앞에서 이미 정의한 1,2단계를 실현하기 위해) DAO안 그리고 매서드 밖인곳에서 Private Connection conn=null로 초기화해준다. (모든 메서드가 Connection 객체를 쓰고 쿼리문과 연결문은 모두 try-catch안에 작성되어야하기때문에)
 > * 추가로 String sql=null;,
