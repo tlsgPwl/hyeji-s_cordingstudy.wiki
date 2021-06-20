@@ -40,7 +40,7 @@ Connection, Statement, PreparedStatement, ResultSet
 * 요약: (try-catch문 안에 4개)1. url(포트번호와아이피정보) 2. id 3.pw 4.자바와 db를 연동하는 메소드. 
 코드(ConnectionProvider.java){
 
-		private static Connection conn=null;
+	private static Connection conn=null;
 	public static Connection getConnection() {
 	
 	try {
@@ -54,6 +54,7 @@ Connection, Statement, PreparedStatement, ResultSet
 	}
 		return conn;
 	}
+
 }
 
 
