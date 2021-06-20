@@ -23,7 +23,7 @@ Connection, Statement, PreparedStatement, ResultSet
 > ex)sql="INSERT INTO X1 VALUES(X1_sunser_seq.nextval, ?,?,?) "  
 * 그러므로 앞으로는 계속 pstmt를 사용할 것이다. 
 
-### JDBC와 pstmt API 를 통한 JAVA-ORACLE간의 연동과 통신 
+### JDBC와 pstmt API 를 통한 JAVA-ORACLE간의 연동과 통신 5 단계
 
 ## 드라이버 로딩
 
