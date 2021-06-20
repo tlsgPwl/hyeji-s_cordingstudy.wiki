@@ -10,7 +10,7 @@ Connection, Statement, PreparedStatement, ResultSet
 * java와 DB가 서로 통신할수 있게 해주는 API
 * 자바와 오라클 연동하려면 자바에는 오라클 API가 없으므로 오라클 파일 폴더에서 찾아서 이클립스에 넣어줘야함.
 * 특징 : 오라클DB API찾기: (C:\oraclexe\app\oracle\product\11.2.0\server\jdbc\lib)에 있는 'ojdbc6_g'파일
-* 이클립스에서는 JAVA Project마다 라이브러리 설정을 다르게 할 수있는데, 새 JAVA Project에는 항상 자동추가 설정되어있는 jre만 포함이 되어있으므로
+* 이클립스에서는 JAVA Project마다 라이브러리 설정을 다르게 할 수있는데, 새 JAVA Project에는 항상 자동추가 설정되어있는 jre만 포함이 되어있으므로 외부라이브러리인 ojdbc6_g파일은 
 * 우클릭 - properties - JAVA BuildPath - Library - Add Library - userLibrary - (오라클DB API파일경로) - 추가 Apply를 통해 추가 해주어야한다.
 
 # JDBC의 실행순서
@@ -26,8 +26,30 @@ Connection, Statement, PreparedStatement, ResultSet
 ### JDBC와 pstmt API 를 통한 JAVA-ORACLE간의 연동과 통신 5 단계
 
 ## 드라이버 로딩
+드라이버로딩이란 간단하게 이것 하나만 외우면 된다.
+Class.forName("oracle.jdbc.driver.OracleDriver"); 
+//위의 Class.forName은 java.lang.Class의 static forName()문을 사용하는 것이다 java.lang포함 static 클래스라서 임포트가 필요없다.
+oracle.jdbc.driver.OracleDriver는 아까 가져온 ojdbc6_g파일안에 있는 패키지,클래스명이다.
+이걸 쓰는 이유: 오라클의 jdbc드라이버 클래스를 가져온다는 명령문이다. new연산자를 사용해서 인스턴스를 생성한 것과 마찬가지이다. (포함관계같은거다.. 현재 사용할 수 있도록 힙영역에 가져와서 저장해주는 것. static이라서 프로그램 종료시까지 살아있다.)
+특징 : 99%의 드라이버,통신 관련 명령문은 try-catch문에 넣어줘야하고(큰문제생기니까) 이건 ClassNotFoundException e으로 예외처리해줘야한다.
+그리고 다른 얘기지만 매번 사용후에는 드라이버또한 닫아줘야한다. (스캐너를 비롯한 Connection, PreparedStatement,ResultSet 등등)
 
 ## 커넥션
+커넥션문은 요약하면 쉽다. url(포트번호와아이피정보),id,pw로 자바와 db를 연동하는 것이다. 
+그러려면 try-catch문 안에 4가지 요소가 필요하다. url,id,pw,그리고 연동정보
+연동으로는 conn=DriverManager.getConnection(url,id,pw);이 부분이 들어간다. 
+코드(ConnectionProvider.java)
+private static Connection conn=null;
+	public static Connection getConnection(){
+try{
+String url="jdbc:oracle:thin:@localhost:1521:xe";
+String id="java";
+String pw="1234";
+conn=DriverManager.getConnection(url,id,pw);
+}Catch(SQLException e)...생략} 
+return conn;
+}
+여기서 연동을 위한 점을 설명한다. 1. 커넥션은 뭔가? 2.1번의 커넥션을 리턴받는 메소드인 getConnection은 뭔가?
 
 ## 쿼리문 작성
 
