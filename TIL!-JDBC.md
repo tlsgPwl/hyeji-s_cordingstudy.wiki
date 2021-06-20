@@ -1,6 +1,5 @@
-PreparedStatement, ResultSet
-
-데이터 핸들링
+INSERT문의 View, SELECT문의 DAO와 View, DELETE문의 DAO와 View, UPDATE문의 DAO와 View를 작성하는거 남음
+다른글에다가 옮길까 글이 너무길어지네..
 
 # JDBC란? 
 * java와 DB가 서로 통신할수 있게 해주는 API
