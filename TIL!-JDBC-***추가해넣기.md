@@ -44,16 +44,17 @@ Connection, Statement, PreparedStatement, ResultSet
 
 ### 연동 (conn=DriverManager.getConnection(url,id,pw);) 추가설명 
 * 두가지 의문: 
-* ** 1. Connection은 뭔가?**
-* 설명: Connection은 java.sql.Connection 클래스의 객체이다. 불러와서 객체생성하면된다. IO와 같은 통로 기능을 가지고 있다. 
-* ** 2. 1번의 커넥션을 리턴받는 메소드인 getConnection은 뭔가?**
-* 설명: java.sql이 가장 기본으로 짇원하는 메서드 java.sql.DriverManager 은 우리가 아까 연결한 class.forName("jdbc..")로 바로 로드되어진 아이다. 
+* **1. Connection은 뭔가?**
+* 설명: Connection은 java.sql.Connection 클래스의 객체이다. 임포트로 불러와서 객체생성하면된다. IO와 같은 통로 기능을 가지고 있다. 
+*  **2. 1번의 커넥션을 리턴받는 메소드인 getConnection은 뭔가?**
+* 설명: java.sql이 가장 기본으로 지원하는 메서드 java.sql.DriverManager 은 우리가 아까 연결한 class.forName("jdbc..")로 바로 로드되어진 아이다. 
 * 그 안의Connection을 반환값으로가지는 getConnect(url,id,pw) 매서드가 지원되어서 언제든 DB와 연결 할 수 있게 해준다. 따로불러올필요가없다 이미 class.forName으로 생성되었음.
-> 반환형 : static Connection
-> 매서드 : getConnection (String  url, String  user, String  password)
-> 디스크립션 : 지정된 데이타베이스의 URL 에의 접속을 시도합니다.
-* 그러므로 Connection을 가져와서 Connection 객체를 생성하고, 아까 1번에서 만든 만든 class.forName으로 생성된 드라이버 매니저의 getConnection을 불러와서 Connection객체에 담고 getConnection의 반환값으로 주는것이 연동인 것이다.
-* 비유: Connection이라는 빨대를 가져와서, DriverManager카페에 있는 getConnection 음료를 먹으면 우리가 빨때를 쪽 빨아서 아 이건 무슨 무슨 맛이구나 하고 알아보는 것이 연동이라는 것이다.
+> sql에서 지원되는 설명은 다음과같다.
+> * 반환형 : static Connection
+> * 매서드 : getConnection (String  url, String  user, String  password)
+> * 디스크립션 : 지정된 데이타베이스의 URL 에의 접속을 시도합니다.
+* 요약 :Connection을 가져와서 Connection 객체를 생성하고, 아까 1번에서 만든 만든 class.forName으로 생성된 드라이버 매니저의 getConnection을 불러와서 Connection객체에 담고 getConnection의 반환값으로 주는것이 연동인 것이다.
+* 비유: Connection이라는 빨대를 가져와서, 내 단골집인 DriverManager카페에 있는 getConnection 음료를 먹으면 우리가 빨때를 쪽 빨아서 아 이건 무슨 무슨 맛이구나(sql,id,pw를 구별) 하고 아 무슨 음료네! 하고 알아보는 것이 연동이라는 것이다.
 
 ## 쿼리문 작성
 
