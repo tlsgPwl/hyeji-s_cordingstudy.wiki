@@ -9,6 +9,7 @@ PreparedStatement, ResultSet
 * 이클립스에서는 JAVA Project마다 라이브러리 설정을 다르게 할 수있는데, 새 JAVA Project에는 항상 자동추가 설정되어있는 jre만 포함이 되어있으므로 외부라이브러리인 ojdbc6_g파일은 
 * 우클릭 - properties - JAVA BuildPath - Library - Add Library - userLibrary - (오라클DB API파일경로) - 추가 Apply를 통해 추가 해주어야한다.
 
+
 # JDBC의 실행순서
 * PreparedStatement를 사용시 다음과 같다.
 * **드라이버로딩 - 커넥션 -쿼리문 작성 - PreparedStatement - run**
@@ -18,11 +19,13 @@ PreparedStatement, ResultSet
 * pstmt의 사용: statement와 기능이 똑같지만 **사용법이 다르다**. statment는 SQL문을 그냥 쓰는게 아니라 java에서 읽어서 조정 할 수 있도록 ''를 굉장히 많이 써야 한다는 단점이있는데, pstmt를 쓰는 pstmt의 경우에는 SQL문에 대입할 변수값을 ?를 통해서 (?의 순서를 통해 정해진 인덱스순서를 사용해서) 쉽게 지정할 수 있어지기때문에 **평소 쓰던 SQL문을 String으로 그대로 사용해서 필요한 위치에 ?를 대치시키면 된다**
 > ex)sql="INSERT INTO X1 VALUES(X1_sunser_seq.nextval, ?,?,?) "  
 * 그러므로 앞으로는 계속 pstmt를 사용할 것이다. 
+### 중요: DB와 통신할때마다 매번 1~5까지의 절차가 이루어진다. 
+* 매 통신마다 반복되기 때문에 인스턴스화 하여 작성하는 것이 중요하다. 여기서는 디자인 패턴 DTO,DAO(VO)를 사용하여 절차가 효율적이고 수정이 쉽도록 한다.
 
 ### JDBC와 pstmt API 를 통한 JAVA-ORACLE간의 연동과 통신 5 단계
 * 각 단계는 캡슐화해서 분리해주는 것이 좋다. 그래야 수정이 편리하다.
 
-## 드라이버 로딩
+## 1 드라이버 로딩
 * 드라이버로딩이란 간단하게 이 명령어 하나면 된다.
 *** Class.forName("oracle.jdbc.driver.OracleDriver"); **
 > *  설명: 위의 Class.forName은 java.lang.Class의 static forName()문을 사용하는 것이다 java.lang포함 static 클래스라서 임포트가 필요없다.
@@ -32,7 +35,7 @@ PreparedStatement, ResultSet
 * 특징 : 99%의 드라이버,통신 관련 명령문은 매번 try-catch문에 넣어줘야하고(큰문제생기니까) 예외처리해줘야한다(ClassNotFoundException)
 * 그리고 다른 얘기지만 이렇게 가져온 인스턴스들은 매번 사용후에는 닫아줘야한다. (스캐너를 비롯한 Connection, PreparedStatement,ResultSet 등등)
 
-## 커넥션
+## 2 커넥션
 * 요약: (try-catch문 안에 4개)1. url(포트번호와아이피정보) 2. id 3.pw 4.자바와 db를 연동하는 메소드. 
 코드(ConnectionProvider.java){
 <div class="colorscripter-code" style="color:#f0f0f0;font-family:Consolas, 'Liberation Mono', Menlo, Courier, monospace !important; position:relative !important;overflow:auto"><table class="colorscripter-code-table" style="margin:0;padding:0;border:none;background-color:#272727;border-radius:4px;" cellspacing="0" cellpadding="0"><tr><td style="padding:6px;border-right:2px solid #4f4f4f"><div style="margin:0;padding:0;word-break:normal;text-align:right;color:#aaa;font-family:Consolas, 'Liberation Mono', Menlo, Courier, monospace !important;line-height:130%"><div style="line-height:130%">1</div><div style="line-height:130%">2</div><div style="line-height:130%">3</div><div style="line-height:130%">4</div><div style="line-height:130%">5</div><div style="line-height:130%">6</div><div style="line-height:130%">7</div><div style="line-height:130%">8</div><div style="line-height:130%">9</div><div style="line-height:130%">10</div><div style="line-height:130%">11</div><div style="line-height:130%">12</div><div style="line-height:130%">13</div><div style="line-height:130%">14</div><div style="line-height:130%">15</div><div style="line-height:130%">16</div></div></td><td style="padding:6px 0;text-align:left"><div style="margin:0;padding:0;color:#f0f0f0;font-family:Consolas, 'Liberation Mono', Menlo, Courier, monospace !important;line-height:130%"><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff3399">private</span>&nbsp;<span style="color:#ff3399">static</span>&nbsp;Connection&nbsp;conn<span style="color:#0086b3"></span><span style="color:#ff3399">=</span><span style="color:#4be6fa">null</span>;</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff3399">public</span>&nbsp;<span style="color:#ff3399">static</span>&nbsp;Connection&nbsp;getConnection()&nbsp;{</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff3399">try</span>&nbsp;{</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4be6fa">String</span>&nbsp;url<span style="color:#0086b3"></span><span style="color:#ff3399">=</span><span style="color:#ffd500">"jdbc:oracle:thin:@localhost:1521:xe"</span>;</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4be6fa">String</span>&nbsp;id<span style="color:#0086b3"></span><span style="color:#ff3399">=</span><span style="color:#ffd500">"java"</span>;</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#4be6fa">String</span>&nbsp;pw<span style="color:#0086b3"></span><span style="color:#ff3399">=</span><span style="color:#ffd500">"1234"</span>;</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;conn<span style="color:#0086b3"></span><span style="color:#ff3399">=</span>DriverManager.getConnection(url,id,pw);</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;}<span style="color:#ff3399">catch</span>(SQLException&nbsp;e)&nbsp;{</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e.printStackTrace();</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;}</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff3399">return</span>&nbsp;conn;</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;&nbsp;&nbsp;&nbsp;}</div><div style="padding:0 6px; white-space:pre; line-height:130%">&nbsp;</div></div><div style="text-align:right;margin-top:-13px;margin-right:5px;font-size:9px;font-style:italic"><a href="http://colorscripter.com/info#e" target="_blank" style="color:#4f4f4ftext-decoration:none">Colored by Color Scripter</a></div></td><td style="vertical-align:bottom;padding:0 2px 4px 0"><a href="http://colorscripter.com/info#e" target="_blank" style="text-decoration:none;color:white"><span style="font-size:9px;word-break:normal;background-color:#4f4f4f;color:white;border-radius:10px;padding:1px">cs</span></a></td></tr></table></div>
@@ -54,8 +57,14 @@ PreparedStatement, ResultSet
 
 > 참고: Connection에 기본적으로 오토커밋이 활성화되어있으니 롤백을 원하는 작업은 미리미리 오토커밋을 해제 해주는 것이 좋다. 
 
-## 쿼리문 작성
+# 연동 이후의 단계들에 대한 개념 (개념작성 후 작성법 따로하기)
+쿼리문 작성과 그 다음단계(전송단계)인 PreparedStatement에서는 특정한 디자인패턴을 쓸 건데 바로 Dto,Dao,View를 사용할 것이다.
+셋 모두 특정기능을 모아둔 하나의 인스턴스로, 객체를 생성해서 서로 데이터를 주고 받으며 DB에게 전달하고, 전송받는 일을 한다.
+요약: 
+View: 사용자가 DB와 통신할때(=CRUD할때), 사용자에게 어떤걸입력해야하는지 설명해준다. 반복문,조건절,계산식이 포함되어서 조건에 맞는지 아닌지 확인을 하며, 적절할시 그것들을 DTO에 getter로 전달해준다. 그리고 DAO에게 (DTO에 던져버린것들을)전송요청을 하고, 완료시 완료되었다고 말하고, 실패시 실패되었다고 말해주는 역할을 한다.
+즉. 사용자에게 요청을 출력하기, 사용자의 입력을 받기, DTO의 객체를 생성해서 입력들을 DTO에 getter해주고, DAO의 객체를 생성해서 DTO에 있는 정보를 받아서 통신하도록 한다. 그리고 성공여부를 출력해주는 것과 다시 main까지 갈수있게 하는 것이 View에서 일어나는 일이다.   
+DAO : DB에 엑세스하는 기능을 가진 하나의 인스턴스이다 빨대와 비슷하다. 분리되어진 이유는 DB와의 커넥션은 조심히 다뤄져야하는데 여러개를 작성하는 것보다 DAO에 있는 것 하나로 통일해서 관리하면 보다 원활히 관리가 가능하기 때문이다. 가장 강한 특징으로는 CRUD를 위한 모든 메서드에 DTO 객체를 가지고 있는데 DTO에 입력된 정보를 받아와서 DB로 보내주거나, DTO에 정보를 입력해서 View에서 입력된 정보를 출력할 수 있도록 해야하기 때문이다. pstmt를 주로 쓰기때문이다. 그래서 쿼리문작성과 PreparedStatment사용이 이곳에서 이루어진다. 정보에 대한 모든 것이 빨대,스트림과 비슷하다. 
 
-## preparedStatement
 
-## run
+## 쿼리문작성
+## PreparedStatement
