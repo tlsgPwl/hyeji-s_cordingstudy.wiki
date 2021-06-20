@@ -44,9 +44,9 @@ Connection, Statement, PreparedStatement, ResultSet
 
 ### 연동 (conn=DriverManager.getConnection(url,id,pw);) 추가설명 
 * 두가지 의문: 
-1. Connection은 뭔가?
-* 설명: Connection은 java.sql.Connection 클래스의 객체이다. IO와 같은 통로 기능을 가지고 있다. 
-2. 1번의 커넥션을 리턴받는 메소드인 getConnection은 뭔가?
+**1. Connection은 뭔가?**
+* 설명: Connection은 java.sql.Connection 클래스의 객체이다. 불러와서 객체생성하면된다. IO와 같은 통로 기능을 가지고 있다. 
+**2. 1번의 커넥션을 리턴받는 메소드인 getConnection은 뭔가?**
 * 설명: java.sql이 가장 기본으로 짇원하는 메서드 java.sql.DriverManager 은 우리가 아까 연결한 class.forName("jdbc..")로 바로 로드되어진 아이다. 
 * 그 안의Connection을 반환값으로가지는 getConnect(url,id,pw) 매서드가 지원되어서 언제든 DB와 연결 할 수 있게 해준다. 따로불러올필요가없다 이미 class.forName으로 생성되었음.
 > 반환형 : static Connection
