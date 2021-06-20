@@ -24,15 +24,16 @@ Connection, Statement, PreparedStatement, ResultSet
 * 그러므로 앞으로는 계속 pstmt를 사용할 것이다. 
 
 ### JDBC와 pstmt API 를 통한 JAVA-ORACLE간의 연동과 통신 5 단계
+* 각 단계는 캡슐화해서 분리해주는 것이 좋다. 그래야 수정이 편리하다.
 
 ## 드라이버 로딩
-* 드라이버로딩이란 간단하게 이것 하나만 외우면 된다.
+* 드라이버로딩이란 간단하게 이 명령어 하나면 된다.
 *** Class.forName("oracle.jdbc.driver.OracleDriver"); **
 > //위의 Class.forName은 java.lang.Class의 static forName()문을 사용하는 것이다 java.lang포함 static 클래스라서 임포트가 필요없다.
-* oracle.jdbc.driver.OracleDriver는 아까 가져온 ojdbc6_g파일안에 있는 패키지,클래스명이다.
-이걸 쓰는 이유: 오라클의 jdbc드라이버 클래스를 가져온다는 명령문이다. new연산자를 사용해서 인스턴스를 생성한 것과 마찬가지이다. (포함관계같은거다.. 현재 사용할 수 있도록 힙영역에 가져와서 저장해주는 것. static이라서 프로그램 종료시까지 살아있다.)
-특징 : 99%의 드라이버,통신 관련 명령문은 try-catch문에 넣어줘야하고(큰문제생기니까) 이건 ClassNotFoundException e으로 예외처리해줘야한다.
-그리고 다른 얘기지만 매번 사용후에는 드라이버또한 닫아줘야한다. (스캐너를 비롯한 Connection, PreparedStatement,ResultSet 등등)
+이걸 쓰는 이유: 오라클의 jdbc드라이버 클래스를 가져온다는 명령문이다. new연산자를 사용해서 인스턴스를 생성한 것과 마찬가지이다. **(포함관계같은거다.. 현재 사용할 수 있도록 힙 영역에 가져와서 저장해주는 것. static이라서 프로그램 종료시까지 살아있다.)**
+* oracle.jdbc.driver.OracleDriver는 아까 가져온 ojdbc6_g파일안에 있는 패키지,클래스명의 이름이다.
+* 특징 : 99%의 드라이버,통신 관련 명령문은 매번 try-catch문에 넣어줘야하고(큰문제생기니까) 예외처리해줘야한다(ClassNotFoundException)
+* 그리고 다른 얘기지만 매번 사용후에는 닫아줘야한다. (스캐너를 비롯한 Connection, PreparedStatement,ResultSet 등등)
 
 ## 커넥션
 커넥션문은 요약하면 쉽다. url(포트번호와아이피정보),id,pw로 자바와 db를 연동하는 것이다. 
