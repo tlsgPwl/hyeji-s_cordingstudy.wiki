@@ -2,7 +2,7 @@
 * INSERT는 DB를 추가하려는 클라이언트였다면 셀렉트는 클라이언트가 원하는 출력을 하는 것이 특징이다.
 * 처음에 VIEW가 클라이언트에게 무엇을 출력할지 물어보고 그것을 DAO에게 전달한다. DAO가 SELECT문을 통해서 받아온 정보들을 DTO에게 전달하기때문에 VIEW는 DTO에 있는 것들을 get해서 받아오면 된다. SELECT(DTO에게 setter해주는 DAO,DTO에서 getter해오는 VIEW) DAO는 INSERT(DTO에게 setter해주는 VIEW, DTO에서 getter해오는 DAO)와 getter,setter해주는 방향면에서 다르다.
 
-#SELECT view1
+# SELECT view1
 
 	public void memberInquireView() {
 		sc=new Scanner(System.in);
@@ -17,7 +17,7 @@
 사용자에게 조회할 멤버의 이름을 받아오고, Dao에게 보내서 Dto에게 보내달라고 요청까지한다. 여기까지 입력해주면 1차적인 View의 역할이 끝난다.
 X1Dao의 inquire작성이 필요해진다.
 
-#SELECT Dao
+# SELECT Dao
 
 	public X1Dto memberInquire(String irum) {
 		X1Dto x1Dto=null;
@@ -59,7 +59,7 @@ rs.next()를 통해 한 줄에있는 정보들을 순서대로 Dto에게 setter�
 그리고 반환형으로 x1Dto에게 보내줍니다. 처음부터 이럴 목적으로 View에서 X1Dto x1Dto=x1Dao.memberInquire(irum);를 해준 것. 사실 return x1Dto문장 쓰기 전까지, 오류표시가 있었음. 그 이유는 이 메소드는 반환형이 X1Dto이기 때문에, 마지막에 return으로 X1Dto한테 결과값들을 보내줬다고 해야하기 때문이다. 
 결국 SELECT에서 DAO의 역할은 커넥션과, SQL문작성 pstmt사용, rs로 정보 받아오고 읽어서 X1Dto에게 보내준 모든 이유는 X1Dto에게 보내주기 위해서임.
 
-# SELECT View2
+# SELECT View2(완성)
 
 
 		X1Dto x1Dto=x1Dao.memberInquire(irum);
