@@ -37,21 +37,22 @@ Connection, Statement, PreparedStatement, ResultSet
 * 그리고 다른 얘기지만 이렇게 가져온 인스턴스들은 매번 사용후에는 닫아줘야한다. (스캐너를 비롯한 Connection, PreparedStatement,ResultSet 등등)
 
 ## 커넥션
-커넥션문은 요약하면 쉽다. url(포트번호와아이피정보),id,pw로 자바와 db를 연동하는 것이다. 
-그러려면 try-catch문 안에 4가지 요소가 필요하다. url,id,pw,그리고 연동정보
-연동으로는 conn=DriverManager.getConnection(url,id,pw);이 부분이 들어간다. 
+* 요약: (try-catch문 안에 4개)1. url(포트번호와아이피정보) 2. id 3.pw 4.자바와 db를 연동하는 메소드. 
 코드(ConnectionProvider.java)
-private static Connection conn=null;
-	public static Connection getConnection(){
-try{
-String url="jdbc:oracle:thin:@localhost:1521:xe";
-String id="java";
-String pw="1234";
-conn=DriverManager.getConnection(url,id,pw);
-}Catch(SQLException e)...생략} 
-return conn;
-}
-여기서 연동을 위한 점을 설명한다. 1. 커넥션은 뭔가? 2.1번의 커넥션을 리턴받는 메소드인 getConnection은 뭔가?
+
+`private static Connection conn=null;`
+	`public static Connection getConnection(){`
+`try{`
+`String url="jdbc:oracle:thin:@localhost:1521:xe";`
+`String id="java";`
+`String pw="1234";`
+`conn=DriverManager.getConnection(url,id,pw);`
+`}Catch(SQLException e)...생략} `
+`return conn;`
+`}`
+
+4.연동의 conn=DriverManager.getConnection(url,id,pw);부분 추가설명 
+1. 커넥션은 뭔가? 2.1번의 커넥션을 리턴받는 메소드인 getConnection은 뭔가?
 
 ## 쿼리문 작성
 
