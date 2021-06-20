@@ -23,13 +23,13 @@ Connection, Statement, PreparedStatement, ResultSet
 > ex)sql="INSERT INTO X1 VALUES(X1_sunser_seq.nextval, ?,?,?) "  
 * 그러므로 앞으로는 계속 pstmt를 사용할 것이다. 
 
-* 이제 드라이버로딩부터 순서대로 작성함.
+### 이제 5단계를 순서대로 작성함
 
-##드라이버 로딩
+## 드라이버 로딩
 
 ## 커넥션
 
-##쿼리문 작성
+## 쿼리문 작성
 
 ## preparedStatement
 
