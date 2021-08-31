@@ -18,3 +18,35 @@ jsp와 에이젝스와 통신함 이걸 자세히 알아봐야함. 이 건, 에�
 
 그리고 hashMap 쓰는 이유? hashmap도 키밸류, json도 키밸류
 그래서 ObjectMapper의 writeValueAsString()메서드를 통해서 ajax용으로 json을 만들어준다. 그걸 셋 어트리뷰트로 전달해주면 끗
+
+
+
+내가쓰는 datatable
+
+/*회원관리*/
+create table zmember(
+  mem_num number not null,
+  id varchar2(12) unique not null,
+  auth number(1) default 2 not null, /*회원등급 : 0탈퇴회원, 1정지회원, 2일반회원, 3관리자*/
+  constraint zmember_pk primary key (mem_num)
+);
+create table zmember_detail(
+  mem_num number not null,
+  name varchar2(30) not null,
+  passwd varchar2(35) not null,
+  phone varchar2(15) not null,
+  email varchar2(50) not null,
+  zipcode varchar2(5) not null,
+  address1 varchar2(90) not null,
+  address2 varchar2(90) not null,
+  photo varchar2(150),
+  reg_date date default sysdate not null,
+  modify_date date default sysdate not null,
+  constraint zmember_detail_pk primary key (mem_num),
+  constraint zmember_detail_fk foreign key (mem_num) references zmember (mem_num)
+);
+create sequence zmember_seq;
+
+
+다음과 같다. 일단 아이디정보랑 디테일한 정보가 나뉘어져잇고 이건 회원탈퇴와 탈퇴회원동일아이디재가입에 규칙을 두기 때문이다. 
+그리고  멤버번호(mem_num)  
